@@ -1,0 +1,24 @@
+version: '3.8'
+
+services:
+  python:
+    build:
+      context: .
+      dockerfile: Dockerfile.python
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PROMPT_VAULT_DATA=/app/data
+    stdin_open: true
+    tty: true
+
+  go:
+    build:
+      context: .
+      dockerfile: Dockerfile.go
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PROMPT_VAULT_DATA=/app/data
+    stdin_open: true
+    tty: true

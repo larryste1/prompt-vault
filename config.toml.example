@@ -1,0 +1,9 @@
+# Prompt Vault Configuration
+# Copy to ~/.prompt_vault/config.toml
+
+data_dir = "~/.prompt_vault"
+default_tags = []
+auto_copy = true
+auto_version = true
+search_limit = 10
+list_limit = 50

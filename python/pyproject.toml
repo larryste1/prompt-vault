@@ -1,28 +1,45 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "prompt-vault"
+name = "prompt-vault-cli"
 version = "0.1.0"
-description = "Save, tag, search, and version your best prompts"
+description = "Save, tag, search, and version your best prompts - Interactive CLI with TUI"
 readme = "README.md"
 requires-python = ">=3.8"
 license = {text = "MIT"}
 authors = [
-    {name = "Your Name", email = "your.email@example.com"}
+    {name = "larryste1", email = "coding2013@evv.bz"}
 ]
-keywords = ["prompts", "cli", "vault", "ai", "productivity"]
+maintainers = [
+    {name = "larryste1", email = "coding2013@evv.bz"}
+]
+keywords = [
+    "prompts",
+    "cli",
+    "vault",
+    "ai",
+    "productivity",
+    "llm",
+    "text-generation",
+    "knowledge-base",
+]
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Environment :: Console",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.8",
     "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing",
+    "Topic :: Utilities",
 ]
 dependencies = [
     "typer>=0.9.0",
@@ -30,11 +47,7 @@ dependencies = [
     "pyperclip>=1.8.2",
     "thefuzz>=0.20.0",
     "pyyaml>=6.0.1",
-    "gitpython>=3.1.40",
 ]
-
-[project.scripts]
-vault = "vault_cli:app"
 
 [project.optional-dependencies]
 dev = [
@@ -42,5 +55,18 @@ dev = [
     "pytest-cov>=4.1.0",
 ]
 
+[project.urls]
+Homepage = "https://github.com/larryste1/prompt-vault"
+Repository = "https://github.com/larryste1/prompt-vault.git"
+Documentation = "https://github.com/larryste1/prompt-vault#readme"
+"Bug Tracker" = "https://github.com/larryste1/prompt-vault/issues"
+
+[project.scripts]
+vault = "prompt_vault.vault_cli:app"
+
 [tool.setuptools.packages.find]
 where = ["."]
+include = ["prompt_vault*"]
+
+[tool.setuptools.package-data]
+prompt_vault = ["py.typed"]
